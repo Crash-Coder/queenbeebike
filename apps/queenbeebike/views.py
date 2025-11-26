@@ -9,7 +9,17 @@ def home(request):
 
 def customers_list(request):
     customer = Customer.objects.all()
+
     return render(request, 'queenbeebike/customers.html', {'customers': customer})
+
+def search_customer(request, customer):
+        
+    search = request.GET.get('search')
+
+    if search:
+        customer = customer.filter(phone_number__icontains=search)
+
+    return render(request, 'queenbeebike/customer_result.html', {'customers': customer})
 
 def edit_customer(request, customer_id):
     customer = get_object_or_404(Customer, pk=customer_id)

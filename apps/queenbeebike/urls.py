@@ -1,6 +1,5 @@
 from django.urls import path
-from . views import home, customers_list, add_customer, edit_customer, delete_customer, inventory_list_and_add, delete_inventory, edit_inventory, appointments_list, create_appointment, delete_appointment, edit_appointment       
-
+from . views import home, customers_list, add_customer, edit_customer, delete_customer, inventory_list_and_add, delete_inventory, edit_inventory, appointments_list, create_appointment, delete_appointment, edit_appointment, search_customer
 
 
 urlpatterns = [
@@ -17,4 +16,5 @@ urlpatterns = [
     path('appointments/add/', create_appointment, name='add_appointment'),
     path('appointments/delete/<int:appointment_id>/', delete_appointment, name='delete_appointment'),
     path('appointments/edit/<int:appointment_id>/', edit_appointment, name='edit_appointment'),
+    path('customers/display', search_customer, name='search_customer')
 ]
