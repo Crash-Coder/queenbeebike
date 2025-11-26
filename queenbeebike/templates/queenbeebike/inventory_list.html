@@ -1,0 +1,116 @@
+{% extends 'queenbeebike/base.html' %}
+
+
+{% load static %}
+
+
+{% block content %}
+
+
+<style>
+        /* Global Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            /* Ensures space between the two tables (list and form) */
+            margin-bottom: 20px; 
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+
+        /* Input Field Styles for Alignment */
+        .table-input {
+            width: 100%; 
+            padding: 4px;
+            border: 1px solid #888;
+            border-radius: 4px;
+            /* CRITICAL FIX: Ensures padding/border is inside the 100% width */
+            box-sizing: border-box; 
+        }
+
+        /* Style the small delete button form to fit better */
+        .delete-form {
+            margin: 0;
+        }
+</style>
+
+<body>
+    
+    <h1>Inventory List</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Part Number</th>
+                <th>Part Name</th>
+                <th>Quantity</th>
+                <th>Cost</th>
+                <th>Price</th>
+                <th>Location</th>
+                <th>Description</th>
+                <th>Supplier</th>
+                <th>Edit</th> 
+                <th>Delete</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in inventory %}
+            <tr>
+                <td>{{ item.part_number }}</td>
+                <td>{{ item.part_name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>${{ item.cost }}</td>
+                <td>${{ item.price }}</td>
+                <td>{{ item.location }}</td>
+                <td>{{ item.description }}</td>
+                <td>{{ item.supplier }}</td>
+                
+                <td>
+                    <a href="{% url 'edit_inventory_item' item.id %}">Edit</a>
+                </td>
+                
+                <td>
+                    <form method="POST" action="{% url 'delete_inventory_item' item.id %}" class="delete-form">
+                        {% csrf_token %}
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <hr>
+
+    <h2>Add New Item</h2>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <table> 
+            <tbody>
+                <tr>
+                    <td>{{ form.part_number }}</td>
+                    <td>{{ form.part_name }}</td>
+                    <td>{{ form.quantity }}</td>
+                    <td>{{ form.cost }}</td>
+                    <td>{{ form.location }}</td>
+                    <td>{{ form.description }}</td>
+                    <td>{{ form.supplier }}</td>
+
+                </tr>
+            </tbody>
+        </table>
+        <button type="submit">Add Inventory Item</button>
+    </form>
+    
+</body>
+</html>
+
+{% endblock %}

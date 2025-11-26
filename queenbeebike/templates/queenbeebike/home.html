@@ -1,0 +1,76 @@
+{% extends 'queenbeebike/base.html' %}
+{% block content %}
+<div style="
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    max-width: 800px;
+    margin: 40px auto;
+">
+
+    <a href="{% url 'home' %}" style="
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+        background: #f4f4f4;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #333;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    ">
+        Home
+    </a>
+
+    <a href="{% url 'customers' %}" style="
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+        background: #f4f4f4;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #333;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    ">
+        Customers
+    </a>
+
+    <a href="{% url 'inventory' %}" style="
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+        background: #f4f4f4;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #333;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    ">
+        Inventory
+    </a>
+
+    <a href="{% url 'appointments' %}" style="
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+        background: #f4f4f4;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #333;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    ">
+        Appointments
+    </a>
+
+</div>
+{% endblock %}

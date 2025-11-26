@@ -1,0 +1,58 @@
+{% extends 'queenbeebike/base.html' %}
+
+
+{% load static %}
+{% block content %}
+
+<style>
+    /* Global Table Styles */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px; 
+    }
+    th, td {
+        border: 1px solid black;
+        padding: 8px;
+        text-align: left;
+    }
+    th {
+        background-color: #f2f2f2;
+    } 
+</style>
+
+<body>
+    
+
+    <h1>Appointments</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Customer</th>
+                <th>Address</th>
+                <th>Date</th>
+                <th>Service</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for appointment in appointments %}
+            <tr>
+                <td>{{ appointment.customer.name }}</td>
+                <td>{{ appointment.customer.address }}</td>
+                <td>{{ appointment.date }}</td>
+                <td>{{ appointment.service_details }}</td>
+
+                <td>
+                    <a href="{% url 'edit_appointment' appointment.id %}">Edit</a> |
+                    <a href="{% url 'delete_appointment' appointment.id %}">Delete</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{% url 'add_appointment' %}">Create New Appointment</a>
+
+</body>
+</html>
+
+{% endblock %}

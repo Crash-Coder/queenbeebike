@@ -1,0 +1,32 @@
+{% extends 'queenbeebike/base.html' %}
+
+
+{% load static %}
+{% block content %}
+<body>
+ <h1>Customers List</h1>
+ <table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone Number</th>
+        <th>Address</th>
+        <th>Actions</th>
+    </tr>
+    {% for customer in customers %}
+    <tr>
+        <td>{{ customer.name }}</td>
+        <td>{{ customer.email }}</td>
+        <td>{{ customer.phone_number }}</td>
+        <td>{{ customer.address }}</td>
+        <td>
+            <a href="{% url 'edit_customer' customer.id %}">Edit</a> |
+            <a href="{% url 'delete_customer' customer.id %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+  </table>    
+    <a href="{% url 'add_customer' %}">Add New Customer</a>
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1>Create Appointment</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.customer.label_tag }} {{ form.customer }}  <br><br>
+        {{ form.date.label_tag }} {{ form.date }} <br><br>
+        {{ form.service_details.label_tag }} {{ form.service_details }} <br><br>
+        {{ form.parts.label_tag }} {{ form.parts }} <br><br>
+        {{ form.technician.label_tag }} {{ form.technician }} <br><br>
+        <input type="submit" value="Create Appointment">
+    </form>
+
+</body>
+</html>
